@@ -23,8 +23,17 @@ export class User {
   @Column()
   name: string;
 
-  @Column()
-  quote: string;
+  // Text quote is optional now: a user may have text, voice, or both
+  // (when both exist the frontend plays the voice).
+  @Column({ type: 'varchar', nullable: true })
+  quote: string | null;
+
+  // File name in the Supabase Storage voice bucket, e.g. "Max.mp3".
+  // Filled/cleared by hand in the DB. Never sent to the client: the API
+  // returns a short-lived signed `voiceUrl` instead (see VoiceService).
+  @Exclude()
+  @Column({ type: 'varchar', nullable: true })
+  voicePath: string | null;
 
   @Column()
   userImg: string;
