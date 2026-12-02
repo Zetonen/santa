@@ -35,8 +35,14 @@ export class User {
   @Column({ type: 'varchar', nullable: true })
   voicePath: string | null;
 
+  // Front side of the person's card (Cloudinary URL).
   @Column()
   userImg: string;
+
+  // Optional back side of the card (Cloudinary URL), filled/cleared by hand
+  // in the DB. null = single-sided card, the frontend shows no flip control.
+  @Column({ type: 'varchar', nullable: true })
+  userImgBack: string | null;
 
   @Exclude()
   @Column({

@@ -7,7 +7,6 @@ import { LocalStrategy } from './strategy/local.strategy';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtStrategy } from './strategy/jwt.strategy';
-import { VoiceModule } from 'src/voice/voice.module';
 
 @Module({
   imports: [
@@ -22,7 +21,6 @@ import { VoiceModule } from 'src/voice/voice.module';
     }),
     PassportModule,
     UserModule,
-    VoiceModule,
   ],
   controllers: [AuthController],
   providers: [LocalStrategy, JwtStrategy, AuthService],

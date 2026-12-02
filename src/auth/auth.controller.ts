@@ -4,13 +4,13 @@ import { LocalAuthGuard } from './guards/local-auth.guards';
 import { JwtAuthRequest, LocalAuthRequest } from 'src/user/types/type';
 import { User } from 'src/user/entities/user.entity';
 import { JwtAuthGuard } from './guards/jwt-auth.guads';
-import { VoiceService } from 'src/voice/voice.service';
+import { UserService } from 'src/user/user.service';
 
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    private readonly voiceService: VoiceService,
+    private readonly userService: UserService,
   ) {}
 
   @UseGuards(LocalAuthGuard)
@@ -39,14 +39,14 @@ export class AuthController {
     return { user: profile };
   }
 
-  // The user and their recipient, each with a signed `voiceUrl` (or null).
+  // The user and their recipient, both in public shape (see toPublicUser).
   private loadProfile(user: User) {
     return Promise.all([
-      this.voiceService.toPublicUser(user),
+      this.userService.toPublicUser(user),
       user.recipientId
         ? this.authService
             .findOneById(user.recipientId)
-            .then((recipient) => this.voiceService.toPublicUser(recipient))
+            .then((recipient) => this.userService.toPublicUser(recipient))
         : null,
     ]);
   }
