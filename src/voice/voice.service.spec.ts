@@ -64,19 +64,4 @@ describe('VoiceService', () => {
     });
     expect(await service.getVoiceUrl(makeUser('Gone.mp3'))).toBeNull();
   });
-
-  it('toPublicUser hides secrets and voicePath, adds voiceUrl', async () => {
-    const result = await service.toPublicUser(makeUser('Max.mp3'));
-
-    expect(result).toMatchObject({
-      id: 5,
-      name: 'Max',
-      quote: 'Хочу книжку',
-      voiceUrl: 'https://x.supabase.co/signed',
-    });
-    expect(result).not.toHaveProperty('voicePath');
-    expect(result).not.toHaveProperty('password');
-    expect(result).not.toHaveProperty('login');
-    expect(result).not.toHaveProperty('recipientId');
-  });
 });

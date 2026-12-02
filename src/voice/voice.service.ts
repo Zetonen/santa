@@ -1,7 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { StorageClient } from '@supabase/storage-js';
-import { instanceToPlain } from 'class-transformer';
 import { User } from 'src/user/entities/user.entity';
 
 export const SUPABASE_STORAGE = Symbol('SUPABASE_STORAGE');
@@ -36,11 +35,6 @@ export class VoiceService {
     config: ConfigService,
   ) {
     this.bucket = config.getOrThrow<string>('SUPABASE_VOICE_BUCKET');
-  }
-
-  /** Serialized user (same as before) plus `voiceUrl: string | null`. */
-  async toPublicUser(user: User) {
-    return { ...instanceToPlain(user), voiceUrl: await this.getVoiceUrl(user) };
   }
 
   async getVoiceUrl(user: User): Promise<string | null> {

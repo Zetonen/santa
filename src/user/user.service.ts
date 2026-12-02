@@ -4,14 +4,31 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
+import { instanceToPlain } from 'class-transformer';
 import { User } from './entities/user.entity';
 import { Repository } from 'typeorm';
+import { VoiceService } from 'src/voice/voice.service';
 
 @Injectable()
 export class UserService {
   constructor(
     @InjectRepository(User) private readonly userRepository: Repository<User>,
+    private readonly voiceService: VoiceService,
   ) {}
+
+  /**
+   * The user as sent to the frontend: secrets and voicePath are excluded by
+   * the entity, `voiceUrl` is a fresh signed link (or null). `userImgBack`
+   * is always present: a blank value typed in the DB by hand is sent as
+   * null, so the frontend only needs a `!== null` check to enable the flip.
+   */
+  async toPublicUser(user: User) {
+    return {
+      ...instanceToPlain(user),
+      userImgBack: user.userImgBack?.trim() || null,
+      voiceUrl: await this.voiceService.getVoiceUrl(user),
+    };
+  }
 
   async findOne(login: string, password: string) {
     const user = await this.userRepository.findOne({
